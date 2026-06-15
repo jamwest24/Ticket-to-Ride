@@ -1,0 +1,17 @@
+{
+  "name": "cross-country-rails",
+  "version": "1.0.0",
+  "description": "A real-time multiplayer train-route board game playable across networks on desktop and mobile.",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "socket.io": "^4.7.5"
+  }
+}

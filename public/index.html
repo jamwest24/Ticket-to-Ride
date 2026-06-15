@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<title>Cross-Country Rails</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div id="app">
+
+  <!-- LOBBY / HOME -->
+  <section id="home" class="screen active">
+    <div class="home-card">
+      <h1 class="logo">Cross-Country<span>Rails</span></h1>
+      <p class="tagline">Claim the rails from coast to coast. Play together from anywhere.</p>
+
+      <label class="field">
+        <span>Your name</span>
+        <input id="nameInput" maxlength="16" placeholder="e.g. Jordan" autocomplete="off" />
+      </label>
+
+      <button id="createBtn" class="btn primary">Create a game</button>
+
+      <div class="divider"><span>or join one</span></div>
+
+      <label class="field">
+        <span>Game code</span>
+        <input id="codeInput" maxlength="4" placeholder="ABCD" autocomplete="off" style="text-transform:uppercase" />
+      </label>
+      <button id="joinBtn" class="btn">Join game</button>
+
+      <p id="homeError" class="error"></p>
+    </div>
+  </section>
+
+  <!-- WAITING ROOM -->
+  <section id="waiting" class="screen">
+    <div class="home-card">
+      <h2>Waiting room</h2>
+      <p class="code-line">Share this code:</p>
+      <div id="roomCode" class="room-code">----</div>
+      <ul id="lobbyPlayers" class="lobby-players"></ul>
+      <button id="startBtn" class="btn primary" style="display:none">Start game</button>
+      <p id="waitHint" class="hint">Waiting for the host to start…</p>
+      <button id="leaveBtn" class="btn ghost small">Leave</button>
+    </div>
+  </section>
+
+  <!-- GAME -->
+  <section id="game" class="screen">
+    <header id="topbar">
+      <div class="brand">CC<span>Rails</span> · <span id="gameCode" class="muted"></span></div>
+      <div id="turnBanner" class="turn-banner"></div>
+      <button id="menuBtn" class="icon-btn" aria-label="info">i</button>
+    </header>
+
+    <div id="boardWrap">
+      <svg id="board" viewBox="0 0 960 600" preserveAspectRatio="xMidYMid meet"></svg>
+    </div>
+
+    <aside id="sidebar">
+      <div class="panel">
+        <h3>Players</h3>
+        <ul id="playerList"></ul>
+      </div>
+      <div class="panel">
+        <h3>Open cards</h3>
+        <div id="faceUp" class="faceup"></div>
+        <button id="drawDeckBtn" class="btn small">Draw from deck (<span id="deckCount">0</span>)</button>
+        <button id="ticketsBtn" class="btn small ghost">Draw tickets (<span id="ticketCount">0</span>)</button>
+      </div>
+      <div class="panel">
+        <h3>Your tickets</h3>
+        <ul id="myTickets" class="tickets"></ul>
+      </div>
+      <div class="panel log-panel">
+        <h3>Game log</h3>
+        <ul id="log" class="log"></ul>
+      </div>
+    </aside>
+
+    <footer id="handbar">
+      <div id="hand" class="hand"></div>
+      <div id="footHint" class="foot-hint"></div>
+    </footer>
+  </section>
+
+</div>
+
+<!-- TICKET CHOOSER MODAL -->
+<div id="ticketModal" class="modal">
+  <div class="modal-card">
+    <h2 id="ticketModalTitle">Choose destination tickets</h2>
+    <p id="ticketModalSub" class="hint"></p>
+    <ul id="ticketChoices" class="ticket-choices"></ul>
+    <button id="confirmTicketsBtn" class="btn primary">Keep selected</button>
+    <p id="ticketModalErr" class="error"></p>
+  </div>
+</div>
+
+<!-- CLAIM ROUTE MODAL -->
+<div id="claimModal" class="modal">
+  <div class="modal-card">
+    <h2 id="claimTitle">Claim route</h2>
+    <p id="claimSub" class="hint"></p>
+    <div id="claimOptions" class="claim-options"></div>
+    <div class="modal-actions">
+      <button id="cancelClaimBtn" class="btn ghost">Cancel</button>
+    </div>
+    <p id="claimErr" class="error"></p>
+  </div>
+</div>
+
+<!-- END SCREEN -->
+<div id="endModal" class="modal">
+  <div class="modal-card">
+    <h2>Final results</h2>
+    <ul id="finalScores" class="final-scores"></ul>
+    <button id="newGameBtn" class="btn primary">Back to home</button>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="client.js"></script>
+</body>
+</html>
